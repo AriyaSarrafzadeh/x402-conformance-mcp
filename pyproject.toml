@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "x402-conformance-mcp"
+version = "0.1.0"
+description = "Grade any x402 endpoint 402 challenge before buyers do"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.setuptools]
+py-modules = ["server", "checker"]
