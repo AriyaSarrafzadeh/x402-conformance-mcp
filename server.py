@@ -95,11 +95,22 @@ def handle(req, resolver=None, transport=None):
         return _error(None, -32600, "request must be an object")
     req_id = req.get("id")
     method = req.get("method", "")
+    # JSON-RPC notifications (no id, e.g. notifications/initialized) must
+    # never get a response; replying with an id-null error corrupts the
+    # stream for strict MCP clients / stdio bridges during discovery.
+    if "id" not in req or (isinstance(method, str)
+                           and method.startswith("notifications/")):
+        return None
     if method == "initialize":
-        result = {"protocolVersion": "2025-03-26",
+        params = req.get("params") or {}
+        requested = params.get("protocolVersion") \
+            if isinstance(params, dict) else None
+        supported = {"2024-11-05", "2025-03-26", "2025-06-18"}
+        result = {"protocolVersion": requested if requested in supported
+                  else "2025-03-26",
                   "serverInfo": {"name": "x402-conformance",
                                  "version": "0.1.0"},
-                  "capabilities": {"tools": {}}}
+                  "capabilities": {"tools": {"listChanged": False}}}
     elif method == "ping":
         result = {}
     elif method == "tools/list":
@@ -157,6 +168,8 @@ def main(stdin=None, stdout=None):
             resp = _error(None, -32700, "parse error")
         else:
             resp = handle(req)
+        if resp is None:  # notification: no response on the wire
+            continue
         stdout.write(json.dumps(resp) + "\n")
         stdout.flush()
     return 0

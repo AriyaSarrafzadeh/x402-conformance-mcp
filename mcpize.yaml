@@ -13,9 +13,11 @@ build:
   install: pip install .
 startCommand:
   type: stdio
-  command: python
-  args:
-    - server.py
+  command: python server.py
+bridge:
+  mode: stdio
+configSchema:
+  source: code
 pricing:
   protocol: x402
   network: base
