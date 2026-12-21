@@ -13,7 +13,9 @@ build:
   install: pip install .
 startCommand:
   type: stdio
-  command: python server.py
+  command: python
+  args:
+    - server.py
 bridge:
   mode: stdio
 configSchema:
