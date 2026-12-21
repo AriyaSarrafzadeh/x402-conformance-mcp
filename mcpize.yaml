@@ -1,0 +1,27 @@
+version: 1
+name: x402-conformance
+description: >-
+  Grade any x402 endpoint's unpaid 402 challenge before buyers do: status
+  enforcement (200 = free endpoint, critical), x402Version 1 body or v2
+  PAYMENT-REQUIRED header, exact scheme, network, amount, asset/payTo
+  validity, EIP-3009 domain, timeout, latency. Returns verdict
+  PASS/WARN/FAIL, grade A-F, score 0-100, and every defect with severity
+  and point cost. SSRF-guarded, never pays, never sends payment headers.
+runtime: python
+entry: server.py
+build:
+  install: pip install .
+startCommand:
+  type: stdio
+  command: python
+  args:
+    - server.py
+pricing:
+  protocol: x402
+  network: base
+  recipient: "0xf7f7d481ccfb1a70306f7e3837876bcd877ec0c9"
+  asset: usdc
+  tools:
+    - name: check_x402_endpoint
+      price: "0.05"
+      description: Grade one x402 endpoint's 402 challenge (PASS/WARN/FAIL, defects with point costs)
