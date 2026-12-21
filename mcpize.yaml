@@ -12,10 +12,10 @@ entry: server.py
 build:
   install: pip install .
 startCommand:
-  type: stdio
-  command: python
-  args:
-    - server.py
+  type: http
+  command: python server.py
+configSchema:
+  source: code
 pricing:
   protocol: x402
   network: base
