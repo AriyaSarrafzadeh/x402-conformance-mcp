@@ -18,8 +18,6 @@ startCommand:
     - server.py
 bridge:
   mode: stdio
-configSchema:
-  source: code
 pricing:
   protocol: x402
   network: base
