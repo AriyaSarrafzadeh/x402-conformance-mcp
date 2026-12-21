@@ -16,8 +16,6 @@ startCommand:
   command: python
   args:
     - server.py
-bridge:
-  mode: stdio
 pricing:
   protocol: x402
   network: base
